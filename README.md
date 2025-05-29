@@ -61,8 +61,8 @@
 
 <!--START_LANGUAGE_STATS-->
 📊 **언어 비율 (private 포함)**
-- **JavaScript**: 77.77%
-- **Java**: 22.23%
+- **JavaScript**: 74.20%
+- **Java**: 25.80%
 <!--END_LANGUAGE_STATS-->
 
 <br />
@@ -70,6 +70,8 @@
 <!--START_COMMIT_STATS-->
 📈 **요약 통계**
 - 📦 공개 저장소: **2개**
+- 🔒 비공개 저장소: **0개**
+- 📊 전체 저장소: **2개**
 - 🧑‍💻 공개 Gist: **0개**
 - 🤝 팔로워: **6명**
 <!--END_COMMIT_STATS-->
