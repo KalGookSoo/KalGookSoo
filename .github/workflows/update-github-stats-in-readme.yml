@@ -1,0 +1,35 @@
+name: Update README with Language Stats
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # 매일 새벽 3시 (UTC)
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.x
+
+    - name: Install requests
+      run: pip install requests
+
+    - name: Run script
+      env:
+        GH_TOKEN: ${{ secrets.GH_TOKEN }}
+      run: python update_language_stats.py
+
+    - name: Commit and push
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git add README.md
+        git commit -m "📝 언어 비율 자동 업데이트" || echo "변경 사항 없음"
+        git push
