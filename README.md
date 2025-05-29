@@ -57,16 +57,6 @@
 
 ---
 
-### 📊 GitHub 통계
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=KalGookSoo&show_icons=true&count_private=true&theme=default" alt="GitHub 통계" />
-  <br />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=KalGookSoo&layout=compact&theme=default" alt="주요 사용 언어" />
-</p>
-
----
-
 ### 📌 현재 진행 중인 프로젝트
 
 - 내부 업무 자동화 도구
