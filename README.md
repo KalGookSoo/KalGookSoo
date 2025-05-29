@@ -59,7 +59,6 @@
 
 ### 📊 GitHub 통계
 
-<p align="center">
 <!--START_LANGUAGE_STATS-->
 📊 **언어 비율 (private 포함)**
 - **JavaScript**: 76.74%
@@ -76,12 +75,6 @@
 <!--END_COMMIT_STATS-->
 
 <br />
-
-<!--START_LANGUAGE_CHART-->
-![언어 비율](language-pie.png)
-<!--END_LANGUAGE_CHART-->
-
-</p>
 
 ---
 

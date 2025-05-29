@@ -199,11 +199,13 @@ function updateReadme(langMd, commitMd) {
             `$1\n${commitMd}\n$2`
         );
 
+/*
         readme = readme.replace(
             /(<!--START_LANGUAGE_CHART-->)[\s\S]*?(<!--END_LANGUAGE_CHART-->)/,
             `$1\n![언어 비율](language-pie.png)\n$2`
         );
-        
+*/
+
         fs.writeFileSync('README.md', readme, 'utf-8');
         console.log('README.md updated successfully');
     } catch (error) {
