@@ -57,6 +57,16 @@
 
 ---
 
+### 📊 GitHub 통계
+
+<p align="center">
+<!--START_LANGUAGE_STATS-->
+
+<!--END_LANGUAGE_STATS-->
+</p>
+
+---
+
 ### 📌 현재 진행 중인 프로젝트
 
 - 내부 업무 자동화 도구
