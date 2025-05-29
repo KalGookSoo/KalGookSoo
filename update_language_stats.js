@@ -114,65 +114,74 @@ function generateCommitMarkdown(stats) {
 
 // 📊 Pie Chart SVG 생성
 function generatePieChart(langTotal) {
-    if (!Object.keys(langTotal).length) {
-        return;
-    }
-    
-    const { createCanvas } = require('canvas');
+    if (!Object.keys(langTotal).length) return;
+
     const canvas = createCanvas(600, 600);
     const ctx = canvas.getContext('2d');
-    
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
     const labels = Object.keys(langTotal);
     const sizes = Object.values(langTotal);
-    const total = sizes.reduce((sum, size) => sum + size, 0);
-    
-    // Generate colors
-    const colors = labels.map((_, i) => {
-        const hue = (i * 137.5) % 360;
-        return `hsl(${hue}, 70%, 60%)`;
-    });
-    
+    const total = sizes.reduce((a, b) => a + b, 0);
+
+    // ✅ GitHub 스타일 색상
+    const githubColors = {
+        'JavaScript': '#f1e05a',
+        'Python': '#3572A5',
+        'TypeScript': '#3178c6',
+        'HTML': '#e34c26',
+        'CSS': '#563d7c',
+        'Shell': '#89e051',
+        'Java': '#b07219',
+        'C': '#555555',
+        'C++': '#f34b7d',
+        'Go': '#00ADD8',
+        'Rust': '#dea584',
+        // fallback 색상
+        '_default': '#ccc'
+};
+
+    const colors = labels.map(lang => githubColors[lang] || githubColors._default);
+
     // Draw pie chart
-    let startAngle = 0;
-    ctx.font = '14px Arial';
-    
-    // Title
-    ctx.font = 'bold 20px Arial';
-    ctx.fillText('언어 비율 (Private 포함)', 200, 30);
-    ctx.font = '14px Arial';
-    
-    // Draw pie slices
+    let startAngle = -0.5 * Math.PI;
+    const cx = 300;
+    const cy = 300;
+    const radius = 200;
+
     for (let i = 0; i < sizes.length; i++) {
-        const sliceAngle = 2 * Math.PI * sizes[i] / total;
-        
+        const sliceAngle = (sizes[i] / total) * 2 * Math.PI;
         ctx.beginPath();
+        ctx.moveTo(cx, cy);
         ctx.fillStyle = colors[i];
-        ctx.moveTo(300, 300);
-        ctx.arc(300, 300, 250, startAngle, startAngle + sliceAngle);
+        ctx.arc(cx, cy, radius, startAngle, startAngle + sliceAngle);
         ctx.closePath();
         ctx.fill();
-        
-        // Add percentage labels
-        const percent = (sizes[i] / total * 100).toFixed(1);
-        const midAngle = startAngle + sliceAngle / 2;
-        const labelRadius = 180;
-        const labelX = 300 + labelRadius * Math.cos(midAngle);
-        const labelY = 300 + labelRadius * Math.sin(midAngle);
-        
-        ctx.fillStyle = 'black';
-        ctx.fillText(`${labels[i]}: ${percent}%`, labelX - 40, labelY);
-        
         startAngle += sliceAngle;
     }
-    
-    // Save to SVG
-    const svgOutput = `
-    <svg width="600" height="600" xmlns="http://www.w3.org/2000/svg">
-      <image href="data:image/png;base64,${canvas.toBuffer().toString('base64')}" width="600" height="600"/>
-    </svg>
-    `;
-    
-    fs.writeFileSync('language-pie.svg', svgOutput);
+
+    // Draw labels outside the chart
+    startAngle = -0.5 * Math.PI;
+    ctx.font = '14px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#333';
+
+    for (let i = 0; i < sizes.length; i++) {
+        const sliceAngle = (sizes[i] / total) * 2 * Math.PI;
+        const midAngle = startAngle + sliceAngle / 2;
+
+        const labelX = cx + (radius + 30) * Math.cos(midAngle);
+        const labelY = cy + (radius + 30) * Math.sin(midAngle);
+        const percent = ((sizes[i] / total) * 100).toFixed(1);
+
+        const label = `${labels[i]} (${percent}%)`;
+        ctx.fillText(label, labelX, labelY);
+
+        startAngle += sliceAngle;
+    }
+
+    const buffer = canvas.toBuffer('image/png');
+    fs.writeFileSync('language-pie.png', buffer);
 }
 
 // 📘 README 업데이트
@@ -188,6 +197,11 @@ function updateReadme(langMd, commitMd) {
         readme = readme.replace(
             /(<!--START_COMMIT_STATS-->)[\s\S]*?(<!--END_COMMIT_STATS-->)/,
             `$1\n${commitMd}\n$2`
+        );
+
+        readme = readme.replace(
+            /(<!--START_LANGUAGE_CHART-->)[\s\S]*?(<!--END_LANGUAGE_CHART-->)/,
+            `$1\n![언어 비율](language-pie.png)\n$2`
         );
         
         fs.writeFileSync('README.md', readme, 'utf-8');

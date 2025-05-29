@@ -77,7 +77,10 @@
 
 <br />
 
-<img src="./language-pie.svg" alt="언어 비율 Pie Chart" width="400"/>
+<!--START_LANGUAGE_CHART-->
+![언어 비율](language-pie.png)
+<!--END_LANGUAGE_CHART-->
+
 </p>
 
 ---
