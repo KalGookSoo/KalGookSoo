@@ -27,7 +27,9 @@ jobs:
       - name: Run script
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: node update_language_stats.js
+        run: |
+          echo "Using GH_TOKEN for API authentication"
+          node update_language_stats.js
 
       - name: Commit and push
         run: |
@@ -35,7 +37,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add README.md
           git commit -m "📝 언어 비율 자동 업데이트" || echo "변경 사항 없음"
-          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/KalGookSoo/KalGookSoo.git
+          git remote set-url origin https://x-access-token:${{ secrets.GH_TOKEN }}@github.com/KalGookSoo/KalGookSoo.git
           git push
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}

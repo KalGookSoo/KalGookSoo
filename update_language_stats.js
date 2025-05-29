@@ -6,7 +6,7 @@ const USERNAME = "KalGookSoo";
 const TOKEN = process.env.GH_TOKEN;  // GitHub 토큰 (repo scope 필요)
 
 const headers = {
-    "Authorization": `token ${TOKEN}`
+    "Authorization": `Bearer ${TOKEN}`
 };
 
 // 📦 사용자 저장소 조회
@@ -14,28 +14,47 @@ async function getRepos() {
     let repos = [];
     let page = 1;
 
+    console.log(`저장소 조회 시작 (토큰 유효성: ${TOKEN ? '토큰 있음' : '토큰 없음'})`);
+
     while (true) {
         try {
             const url = `https://api.github.com/user/repos?per_page=100&page=${page}&affiliation=owner`;
+            console.log(`API 요청: ${url} (페이지 ${page})`);
+
             const res = await axios.get(url, { headers });
 
             if (res.status !== 200) {
                 console.log(`GitHub API 오류: ${res.status}`);
+                if (res.data) {
+                    console.log(`응답 데이터: ${JSON.stringify(res.data)}`);
+                }
                 break;
             }
 
             const data = res.data;
             if (!data || data.length === 0) {
+                console.log(`페이지 ${page}에서 저장소를 찾을 수 없음`);
                 break;
             }
+
+            const privateCount = data.filter(repo => repo.private).length;
+            const publicCount = data.length - privateCount;
+            console.log(`페이지 ${page}에서 ${data.length}개 저장소 발견 (공개: ${publicCount}, 비공개: ${privateCount})`);
 
             repos = repos.concat(data);
             page++;
         } catch (error) {
             console.error(`Error fetching repos: ${error.message}`);
+            if (error.response) {
+                console.error(`응답 상태: ${error.response.status}`);
+                console.error(`응답 데이터: ${JSON.stringify(error.response.data)}`);
+            }
             break;
         }
     }
+
+    const privateRepos = repos.filter(repo => repo.private);
+    console.log(`총 ${repos.length}개 저장소 조회 완료 (공개: ${repos.length - privateRepos.length}, 비공개: ${privateRepos.length})`);
 
     return repos;
 }
@@ -44,6 +63,7 @@ async function getRepos() {
 async function getLanguageStats(repos) {
     const langTotal = {};
     console.log(`총 ${repos.length}개의 저장소에서 언어 통계를 수집합니다...`);
+    console.log(`비공개 저장소 수: ${repos.filter(repo => repo.private).length}`);
 
     for (const repo of repos) {
         if (repo.fork) {
@@ -53,7 +73,9 @@ async function getLanguageStats(repos) {
 
         try {
             const langUrl = repo.languages_url;
-            console.log(`${repo.name} 저장소의 언어 정보를 가져오는 중... (${langUrl})`);
+            const isPrivate = repo.private ? '(비공개)' : '(공개)';
+            console.log(`${repo.name} ${isPrivate} 저장소의 언어 정보를 가져오는 중... (${langUrl})`);
+
             const res = await axios.get(langUrl, { headers });
 
             if (res.status === 200) {
@@ -65,9 +87,16 @@ async function getLanguageStats(repos) {
                 }
             } else {
                 console.log(`${repo.name}: API 응답 오류 (${res.status})`);
+                if (res.data) {
+                    console.log(`응답 데이터: ${JSON.stringify(res.data)}`);
+                }
             }
         } catch (error) {
             console.error(`Error fetching language stats for ${repo.name}: ${error.message}`);
+            if (error.response) {
+                console.error(`응답 상태: ${error.response.status}`);
+                console.error(`응답 데이터: ${JSON.stringify(error.response.data)}`);
+            }
         }
     }
 
