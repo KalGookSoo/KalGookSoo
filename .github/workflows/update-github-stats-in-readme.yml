@@ -13,18 +13,18 @@ jobs:
     - name: Checkout repo
       uses: actions/checkout@v3
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
       with:
-        python-version: 3.x
+        node-version: '16'
 
-    - name: Install requests
-      run: pip install requests
+    - name: Install dependencies
+      run: npm install
 
     - name: Run script
       env:
         GH_TOKEN: ${{ secrets.GH_TOKEN }}
-      run: python update_language_stats.py
+      run: node update_language_stats.js
 
     - name: Commit and push
       run: |
