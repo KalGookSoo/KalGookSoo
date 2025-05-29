@@ -63,6 +63,16 @@
 <!--START_LANGUAGE_STATS-->
 
 <!--END_LANGUAGE_STATS-->
+
+<br />
+
+<!--START_COMMIT_STATS-->
+
+<!--END_COMMIT_STATS-->
+
+<br />
+
+<img src="./language-pie.svg" alt="언어 비율 Pie Chart" width="400"/>
 </p>
 
 ---
