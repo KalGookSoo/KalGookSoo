@@ -61,8 +61,8 @@
 
 <!--START_LANGUAGE_STATS-->
 📊 **언어 비율 (private 포함)**
-- **JavaScript**: 76.74%
-- **Java**: 23.26%
+- **JavaScript**: 77.77%
+- **Java**: 22.23%
 <!--END_LANGUAGE_STATS-->
 
 <br />
