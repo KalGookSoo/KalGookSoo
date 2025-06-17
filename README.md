@@ -72,7 +72,7 @@
 ### 📫 Contact Me
 
 - 📧 이메일: ga.miro3721@gmail.com
-- 💼 포트폴리오: [대전포스트잇](https://daejeonstickybook.seesaw.me.kr)
+- 💼 운영중인 서비스: [대전포스트잇](https://daejeonstickybook.seesaw.me.kr)
 - 💬 문의 가능 분야: `Java`, `Spring Boot`, `CI/CD`, `미들웨어`, `SQL 최적화`, `클린 아키텍처`, `마이크로서비스 아키텍처 설계 및 구현`
 
 ---
