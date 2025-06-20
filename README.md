@@ -1,6 +1,6 @@
 <h1 align="center">안녕하세요 👋</h1>
 <p align="center">
-  백엔드 & 풀스택 개발자 | Java, Spring Boot, React | 클린 코드 지향
+  풀스택 개발자 | Java, TypeScript, React
 </p>
 
 ---
