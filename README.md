@@ -9,7 +9,7 @@
 
 - 🔒 제 작업물 대부분은 **비공개 저장소**에 있습니다 — 주로 **Enterprise-level Systems**과 **Internal Tools**를 개발합니다.
 - 🛠️ 견고한 **Backend Architecture**를 구축하고, 효율적인 **Databases**를 설계하며, 필요한 경우 **Modern Frontend Frameworks**를 통합합니다.
-- 🚢 컨테이너화, CI/CD, 그리고 깔끔하고 유지보수가 용이한 코드에 대한 열정이 있습니다.
+- 🚢 컨테이너화, CI/CD, 그리고 깔끔하고 유지보수가 용이한 코드를 지향합니다.
 
 ---
 
