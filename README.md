@@ -1,15 +1,15 @@
 <h1 align="center">안녕하세요 👋</h1>
 <p align="center">
-  풀스택 개발자 | Java, TypeScript, React
+  풀스택 개발자 Doyevskyi입니다.
 </p>
 
 ---
 
 ### 💡 About Me
 
-- 🔒 제 작업물 대부분은 **비공개 저장소**에 있습니다 — 주로 **Enterprise-level Systems**과 **Internal Tools**를 개발합니다.
-- 🛠️ 견고한 **Backend Architecture**를 구축하고, 효율적인 **Databases**를 설계하며, 필요한 경우 **Modern Frontend Frameworks**를 통합합니다.
-- 🚢 컨테이너화, CI/CD, 그리고 깔끔하고 유지보수가 용이한 코드를 지향합니다.
+- 🔒 대부분의 작업물은 **비공개 저장소**에 있으며, 실제로는 **대기업·공공기관용 전사 시스템**, **업무 자동화·내부관리 툴** 등 조직 내에서 실무에 활용되는 소프트웨어를 주로 개발합니다.
+- 🛠️ **복잡한 비즈니스 로직을 처리하는 백엔드 아키텍처** 설계와, **업무 요건에 맞는 데이터베이스 모델링 및 튜닝**에 강점을 가지고 있습니다. **React, Thymeleaf** 등 프론트엔드 프레임워크/템플릿을 적용하여 사용자 친화적인 UI도 직접 구현합니다.
+- 🚢 **Docker 기반 배포 자동화, Jenkins/GitLab/GitHub Actions를 활용한 CI/CD 파이프라인**, 그리고 코드 리뷰와 문서화 등 **장기 유지보수가 가능한 개발 환경 구축**을 중요하게 생각합니다.
 
 ---
 
@@ -19,6 +19,7 @@
 ![Java](https://img.shields.io/badge/Java-%23ED8B00.svg?style=flat&logo=openjdk&logoColor=white)
 ![Spring](https://img.shields.io/badge/Spring-6DB33F?style=flat&logo=spring&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/SpringBoot-6DB33F?style=flat&logo=spring-boot&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)
 ![전자정부프레임워크](https://img.shields.io/badge/EgovFrame-0054A6?style=flat&logo=java&logoColor=white)
 ![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=flat&logo=hibernate&logoColor=white)
 ![MyBatis](https://img.shields.io/badge/MyBatis-003B57?style=flat&logo=mybatis&logoColor=white)
@@ -48,7 +49,6 @@
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
 ![SVN](https://img.shields.io/badge/Subversion-809CC9?style=flat&logo=subversion&logoColor=white)
 ![GitLab CI/CD](https://img.shields.io/badge/GitLab%20CI%2FCD-FC6D26?style=flat&logo=gitlab&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)
 
 #### 🧱 Middleware
 ![Apache](https://img.shields.io/badge/Apache-D22128?style=flat&logo=apache&logoColor=white)
