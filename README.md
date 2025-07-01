@@ -80,5 +80,9 @@
 - 💼 운영중인 서비스: [대전포스트잇](https://daejeonstickybook.seesaw.me.kr)
 
 ---
+<div align = "left">
+  <img  width = "350px" src="https://github-readme-stats.vercel.app/api?username=KalGookSoo&theme=buefy"/>
+  <img  width = "300px" height = "150px" src="https://github-readme-stats.vercel.app/api/top-langs/?username=KalGookSoo&layout=compact&theme=tokyonight" />
+</div>
 
 *제 GitHub 프로필을 방문해 주셔서 감사합니다!*
