@@ -45,16 +45,7 @@
 </p>
 
 <details>
-<summary>About</summary>
-
-### 💡 About Me
-
-- 🔒 대부분의 작업물은 **비공개 저장소**에 있으며, 실제로는 **대기업·공공기관용 전사 시스템**, **업무 자동화·내부관리 툴** 등 조직 내에서 실무에 활용되는 소프트웨어를 주로 개발합니다.
-- 🛠️ **복잡한 비즈니스 로직을 처리하는 백엔드 아키텍처** 설계와, **업무 요건에 맞는 데이터베이스 모델링 및 튜닝**에 강점을 가지고 있습니다. 필요시에는 **React, Thymeleaf** 등 현대적인 프론트엔드 프레임워크/템플릿을 적용하여 사용자 친화적인 UI도 직접 구현합니다.
-- 🚢 **Docker 기반 배포 자동화, Jenkins/GitLab/GitHub Actions를 활용한 CI/CD 파이프라인**, 그리고 코드 리뷰와 문서화 등 **장기 유지보수가 가능한 개발 환경 구축**을 중요하게 생각합니다.
-- 📚 평소에도 객체지향/함수형 프로그래밍, 모듈화, MSA, 테스트 자동화, 코드 품질 관리 등 **견고하고 유연한 소프트웨어 설계**와 **생산성 높은 개발 프로세스**에 대해 꾸준히 공부하고 실무에 적용하고 있습니다.
-
----
+<summary>Tech stack · Contact</summary>
 
 ### 🚀 Tech Stack
 
@@ -101,17 +92,6 @@
 ![Tomcat](https://img.shields.io/badge/Tomcat-F8DC75?style=flat&logo=apachetomcat&logoColor=black)
 ![JBoss](https://img.shields.io/badge/JBoss-DB0000?style=flat&logo=redhat&logoColor=white)
 ![WildFly](https://img.shields.io/badge/WildFly-000000?style=flat&logo=wildfly&logoColor=white)
-
----
-
-### 📌 Recent Projects
-
-- **CMS**, **Web Component Builder**, **내부 시스템(그룹웨어)**
-- **Oracle**, **MariaDB**, **PostgreSQL**, **H2** 등 다양한 DBMS 벤더 지원 가능 애플리케이션
-- **Thymeleaf + Java**를 활용한 하이브리드 웹 UI
-- **React + Java**를 활용한 하이브리드 웹 UI
-- **Jenkins** / **GitLab Runner**  / **Gibhub Action**을 이용한 CI/CD 파이프라인
-- **Spring Boot MSA** 설계 및 구현
 
 ---
 
