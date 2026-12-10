@@ -6,7 +6,9 @@ Usage:
   python scripts/dashboard.py --sample        # render with synthetic data (local preview)
 
 Environment:
-  GH_TOKEN      Personal access token (classic: repo, read:user). Required unless --sample.
+  GH_TOKEN      Token for the GraphQL API. The workflow's GITHUB_TOKEN works (public data plus
+                private contribution counts); a classic PAT with repo + read:user adds
+                private repository detail. Required unless --sample.
   GH_LOGIN      GitHub login to chart.
   TZ_OFFSET     Hours from UTC used for the commit-time punchcard (default 9, KST).
   MASK_PRIVATE  "true" (default) hides private repository names in the treemap.
@@ -40,7 +42,10 @@ def gql(token, query, variables):
             with urllib.request.urlopen(req, timeout=60) as r:
                 payload = json.load(r)
             if payload.get("errors"):
-                raise RuntimeError(payload["errors"])
+                if not payload.get("data"):
+                    raise RuntimeError(payload["errors"])
+                # partial data (e.g. a repository the token cannot read): keep what we got
+                print(f"graphql warnings: {payload['errors']}", file=sys.stderr)
             return payload["data"]
         except Exception:
             if attempt == 3:
@@ -73,7 +78,7 @@ query($login:String!, $from:DateTime!, $to:DateTime!) {
       totalCommitContributions totalPullRequestContributions
       totalIssueContributions totalPullRequestReviewContributions
       restrictedContributionsCount
-      contributionCalendar { weeks { contributionDays { date contributionCount } } }
+      contributionCalendar { weeks { contributionDays { date contributionCount contributionLevel } } }
       commitContributionsByRepository(maxRepositories:100) {
         repository { nameWithOwner isPrivate primaryLanguage { name } }
         contributions { totalCount }
@@ -112,9 +117,14 @@ def fetch(token, login, history_years=3):
     now = dt.datetime.now(dt.timezone.utc)
     langs, stars, repo_count, after, user_id, created = Counter(), 0, 0, None, None, None
     while True:
-        u = gql(token, Q_PROFILE, {"login": login, "after": after})["user"]
+        try:
+            u = gql(token, Q_PROFILE, {"login": login, "after": after})["user"]
+        except RuntimeError:
+            # some tokens may not filter by affiliation for another user; fall back to owned repos
+            u = gql(token, Q_PROFILE.replace("COLLABORATOR, ORGANIZATION_MEMBER", "")
+                    .replace("[OWNER, ]", "[OWNER]"), {"login": login, "after": after})["user"]
         user_id, created = u["id"], u["createdAt"]
-        for n in u["repositories"]["nodes"]:
+        for n in filter(None, u["repositories"]["nodes"]):
             repo_count += 1
             stars += n["stargazerCount"]
             for e in n["languages"]["edges"]:
@@ -126,7 +136,7 @@ def fetch(token, login, history_years=3):
 
     start = dt.datetime.fromisoformat(created.replace("Z", "+00:00"))
     totals = Counter()
-    days, periods, repos = {}, [], {}
+    days, levels, periods, repos = {}, {}, [], {}
     for f, t, label in quarters(start, now):
         c = gql(token, Q_PERIOD, {"login": login, "from": f.isoformat(), "to": t.isoformat()})
         c = c["user"]["contributionsCollection"]
@@ -139,9 +149,12 @@ def fetch(token, login, history_years=3):
             for d in w["contributionDays"]:
                 if f.date().isoformat() <= d["date"] <= t.date().isoformat():
                     days[d["date"]] = d["contributionCount"]
+                    levels[d["date"]] = d["contributionLevel"]
         by_lang = Counter()
         for r in c["commitContributionsByRepository"]:
-            repo, n = r["repository"], r["contributions"]["totalCount"]
+            repo, n = r.get("repository"), r["contributions"]["totalCount"]
+            if not repo:
+                continue
             lang = (repo["primaryLanguage"] or {}).get("name") or "Other"
             by_lang[lang] += n
             info = repos.setdefault(repo["nameWithOwner"],
@@ -175,6 +188,7 @@ def fetch(token, login, history_years=3):
         "totals": dict(totals, contributions=sum(days.values()), repos=len(repos),
                        stars=stars, owned=repo_count),
         "days": sorted(days.items()),
+        "levels": levels,
         "periods": periods,
         "repos": [{"name": k, **v} for k, v in repos.items()],
         "languages": dict(langs),
@@ -452,6 +466,56 @@ def svg_activity(data, th):
     return card(W_HALF, 240, th, "Last 30 days", body)
 
 
+LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
+GRASS = {"light": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
+         "dark": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]}
+
+
+def level_of(data, date, count, nonzero):
+    lv = data.get("levels", {}).get(date)
+    if lv in LEVELS:
+        return LEVELS.index(lv)
+    if not count or not nonzero:
+        return 0
+    rank = sum(1 for v in nonzero if v <= count) / len(nonzero)
+    return min(4, 1 + int(rank * 4 - 1e-9))
+
+
+def svg_calendar(data, th, mode):
+    """GitHub's own contribution calendar layout: last 53 weeks, Sunday-first columns."""
+    days = dict(data["days"])
+    end = dt.date.fromisoformat(data["days"][-1][0]) if data["days"] else dt.date.today()
+    start = end - dt.timedelta(days=(end.weekday() + 1) % 7 + 52 * 7)
+    nonzero = sorted(v for d, v in days.items() if v and d >= start.isoformat())
+    cell, gap, left, top = 14, 3, 48, 64
+    body, total, d = "", 0, start
+    last_month = None
+    while d <= end:
+        col = (d - start).days // 7
+        row = (d.weekday() + 1) % 7
+        n = days.get(d.isoformat(), 0)
+        total += n
+        c = GRASS[mode][level_of(data, d.isoformat(), n, nonzero)]
+        x, y = left + col * (cell + gap), top + row * (cell + gap)
+        body += f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{c}"/>'
+        if row == 0 and d.month != last_month and col < 52:
+            if last_month is not None or d.day <= 7:
+                body += (f'<text x="{x}" y="{top - 8}" font-size="11" fill="{th["text"]}">'
+                         f'{d.strftime("%b")}</text>')
+            last_month = d.month
+        d += dt.timedelta(days=1)
+    for row, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        body += (f'<text x="{left - 8}" y="{top + row * (cell + gap) + 11}" font-size="11" text-anchor="end" '
+                 f'fill="{th["text"]}">{label}</text>')
+    ly = top + 7 * (cell + gap) + 14
+    lx = left + 53 * (cell + gap) - 5 * (cell + gap) - gap
+    body += (f'<text x="{lx - 8}" y="{ly + 11}" font-size="11" text-anchor="end" fill="{th["sub"]}">Less</text>'
+             + "".join(f'<rect x="{lx + i * (cell + gap)}" y="{ly}" width="{cell}" height="{cell}" rx="2.5" '
+                       f'fill="{c}"/>' for i, c in enumerate(GRASS[mode]))
+             + f'<text x="{lx + 5 * (cell + gap) + 5}" y="{ly + 11}" font-size="11" fill="{th["sub"]}">More</text>')
+    return card(W_FULL, ly + 34, th, f"{total:,} contributions in the last year", body)
+
+
 def svg_monthly(data, th):
     months = Counter()
     for d, n in data["days"]:
@@ -684,6 +748,7 @@ def main():
             "streak": svg_streak(data, th),
             "languages": svg_languages(data, th),
             "activity": svg_activity(data, th),
+            "calendar": svg_calendar(data, th, name),
             "monthly": svg_monthly(data, th),
             "language-trend": svg_language_trend(data, th),
             "punchcard": svg_punchcard(data, th, tz),
