@@ -1,23 +1,23 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./dashboard/overview-dark.svg"><img src="./dashboard/overview-light.svg" alt="overview" width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./dashboard/streak-dark.svg"><img src="./dashboard/streak-light.svg" alt="streak" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/overview-dark.svg"><img src="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/overview-light.svg" alt="overview" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/streak-dark.svg"><img src="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/streak-light.svg" alt="streak" width="49%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./dashboard/calendar-dark.svg"><img src="./dashboard/calendar-light.svg" alt="calendar" width="99%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/calendar-dark.svg"><img src="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/calendar-light.svg" alt="calendar" width="99%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./dashboard/languages-dark.svg"><img src="./dashboard/languages-light.svg" alt="languages" width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./dashboard/activity-dark.svg"><img src="./dashboard/activity-light.svg" alt="activity" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/languages-dark.svg"><img src="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/languages-light.svg" alt="languages" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/activity-dark.svg"><img src="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/activity-light.svg" alt="activity" width="49%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./dashboard/monthly-dark.svg"><img src="./dashboard/monthly-light.svg" alt="monthly" width="99%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/monthly-dark.svg"><img src="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/monthly-light.svg" alt="monthly" width="99%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./dashboard/language-trend-dark.svg"><img src="./dashboard/language-trend-light.svg" alt="language-trend" width="99%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/language-trend-dark.svg"><img src="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/language-trend-light.svg" alt="language-trend" width="99%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./dashboard/punchcard-dark.svg"><img src="./dashboard/punchcard-light.svg" alt="punchcard" width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./dashboard/treemap-dark.svg"><img src="./dashboard/treemap-light.svg" alt="treemap" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/punchcard-dark.svg"><img src="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/punchcard-light.svg" alt="punchcard" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/treemap-dark.svg"><img src="https://raw.githubusercontent.com/KalGookSoo/KalGookSoo/main/dashboard/treemap-light.svg" alt="treemap" width="49%"></picture>
 </p>
 
 ### 🚀 Tech Stack
@@ -73,4 +73,4 @@
 - 📧 이메일: ga.miro3721@gmail.com
 - 💼 운영중인 서비스:
   - [대전포스트잇](https://daejeonstickybook.seesaw.me.kr)
-  - [console.seesaw.me.kr](https://console.seesaw.me.kr)
+  - [SEESAW 플랫폼](https://console.seesaw.me.kr)
